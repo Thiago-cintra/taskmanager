@@ -10,9 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Task {
 
     @Id
@@ -20,5 +18,19 @@ public class Task {
     private UUID id;
 
     private String title;
+
     private boolean completed;
+
+    public Task(String title) {
+        this.title = title;
+        this.completed = false;
+    }
+
+    public void markAsCompleted() {
+        this.completed = true;
+    }
+
+    public void updateTitle(String title) {
+        this.title = title;
+    }
 }
